@@ -1,14 +1,258 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="/manifest.json" />
-    <title>Base44 APP</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PIXEL ARCADE</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="crt"></div>
+<div id="combo-toast"></div>
+<div id="room-banner"></div>
+
+<!-- ══════════════════════════════════════════════
+     HOME SCREEN
+══════════════════════════════════════════════ -->
+<div class="screen on" id="s-home">
+  <div class="logo">PIXEL ARCADE</div>
+  <div class="tagline">INSERT COIN</div>
+  <div class="hs-row">BEST: <span id="best-score">---</span></div>
+
+  <div class="track-grid">
+    <!-- CS FUNDAMENTALS -->
+    <button class="track-btn cs" onclick="startTrack('cs')">
+      <div class="track-icon">🖥️</div>
+      <div class="track-name">CS<br>FUNDAMENTALS</div>
+      <div class="track-sub">3 rooms · 9 Q's</div>
+      <span class="track-badge new">PLAY</span>
+    </button>
+    <!-- SOFTWARE DEV -->
+    <button class="track-btn dev" onclick="startTrack('dev')">
+      <div class="track-icon">💻</div>
+      <div class="track-name">SOFTWARE<br>DEV</div>
+      <div class="track-sub">Git · Patterns · DevOps</div>
+      <span class="track-badge new">PLAY</span>
+    </button>
+    <!-- SECURITY -->
+    <button class="track-btn sec" onclick="startTrack('sec')">
+      <div class="track-icon">🔒</div>
+      <div class="track-name">SECURITY<br>EXPERT</div>
+      <div class="track-sub">XSS · OWASP · Crypto</div>
+      <span class="track-badge new">PLAY</span>
+    </button>
+    <!-- FULL STACK -->
+    <button class="track-btn full" onclick="startTrack('full')">
+      <div class="track-icon">⚡</div>
+      <div class="track-name">FULL STACK</div>
+      <div class="track-sub">All disciplines combined</div>
+      <span class="track-badge full-badge">ALL-IN</span>
+    </button>
+    <!-- PLACEHOLDER 1 -->
+    <button class="track-btn soon" disabled>
+      <div class="track-icon">🤖</div>
+      <div class="track-name">ML /<br>AI</div>
+      <div class="track-sub">Coming soon</div>
+    </button>
+    <!-- PLACEHOLDER 2 -->
+    <button class="track-btn soon" disabled>
+      <div class="track-icon">📊</div>
+      <div class="track-name">DATA<br>SCIENCE</div>
+      <div class="track-sub">Coming soon</div>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     DIFFICULTY SELECT
+══════════════════════════════════════════════ -->
+<div class="screen" id="s-diff">
+  <div class="diff-title" id="diff-track-name">SELECT TRACK</div>
+  <div class="diff-sub">Choose your difficulty</div>
+  <div class="diff-row">
+    <button class="diff-btn easy" onclick="startGame('easy')">
+      <div class="diff-icon">🟢</div>
+      <div class="diff-name">EASY</div>
+      <div class="diff-desc">5 min timer<br>1× score<br>No Q timer</div>
+    </button>
+    <button class="diff-btn mid" onclick="startGame('mid')">
+      <div class="diff-icon">🟡</div>
+      <div class="diff-name">NORMAL</div>
+      <div class="diff-desc">3 min timer<br>1.5× score<br>20s per Q</div>
+    </button>
+    <button class="diff-btn hard" onclick="startGame('hard')">
+      <div class="diff-icon">🔴</div>
+      <div class="diff-name">HARD</div>
+      <div class="diff-desc">90s timer<br>2× score<br>10s per Q</div>
+    </button>
+  </div>
+  <button class="back-btn" onclick="show('s-home')">◀ BACK</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     GAME SCREEN
+══════════════════════════════════════════════ -->
+<div class="screen" id="s-game">
+
+  <!-- HUD -->
+  <div class="hud">
+    <div>
+      <div class="hud-track" id="hud-track">TRACK</div>
+      <div class="hud-room"  id="hud-room">ROOM</div>
+    </div>
+    <div class="hud-timer" id="hud-timer">5:00</div>
+    <div class="lives"     id="hud-lives">❤️❤️❤️</div>
+    <div class="hud-combo" id="hud-combo"></div>
+    <div class="hud-score" id="hud-score">0 PTS</div>
+    <button class="back-btn" onclick="confirmQuit()">✕ QUIT</button>
+  </div>
+
+  <!-- ROOM TABS -->
+  <div class="tabs" id="tabs"></div>
+
+  <!-- ROOM AREA -->
+  <div class="room-wrap">
+
+    <!-- VN SCENE (background + sprites + hotspots + dialogue) -->
+    <div class="vn-scene">
+      <canvas id="bg-canvas"></canvas>
+
+      <!-- Character sprites -->
+      <div class="sprite-layer" id="sprite-layer"></div>
+
+      <!-- Clickable hotspot layer -->
+      <div class="hs-layer" id="hs-layer"></div>
+
+      <!-- VN Dialogue box at bottom -->
+      <div class="vn-dialogue" id="vn-dialogue">
+        <div class="vn-speaker" id="vn-speaker"></div>
+        <div class="vn-text"    id="vn-text">Welcome. Find the clues hidden in this room.</div>
+        <div class="vn-prompt"  id="vn-prompt">▶ CLICK TO CONTINUE</div>
+      </div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+      <div class="ps">
+        <div class="pl">SITUATION</div>
+        <div class="story-txt" id="side-story">Loading room...</div>
+      </div>
+      <div class="ps">
+        <div class="pl">CLUES FOUND</div>
+        <div id="clue-list">
+          <div class="hint-txt">Click glowing objects to uncover clues.</div>
+        </div>
+      </div>
+      <div class="ps">
+        <div class="pl">PROGRESS</div>
+        <div id="prog-track"></div>
+      </div>
+      <div class="ps" style="margin-top:auto;">
+        <div class="pl">HOW TO PLAY</div>
+        <div class="hint-txt" style="font-family:'VT323',monospace;font-size:14px;line-height:1.7;">
+          1. Click CYAN objects<br>&nbsp;&nbsp;&nbsp;→ find hidden clues<br>
+          2. Click YELLOW objects<br>&nbsp;&nbsp;&nbsp;→ answer questions<br>
+          3. Correct = points + combo<br>
+          4. Wrong = lose a ❤️<br>
+          5. Clear all 3 → next room
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     OVERLAYS
+══════════════════════════════════════════════ -->
+
+<!-- CLUE FOUND -->
+<div class="ov" id="ov-clue">
+  <div class="ov-bg" onclick="closeClue()"></div>
+  <div class="clue-box">
+    <div class="cl-speaker-row">
+      <canvas class="cl-mini-sprite" id="cl-mini-sprite" width="64" height="128"></canvas>
+      <div>
+        <div class="cl-who" id="cl-who">CHARACTER</div>
+        <div class="cl-flavor" id="cl-flavor"></div>
+      </div>
+    </div>
+    <div class="cl-title" id="cl-title">CLUE FOUND!</div>
+    <div class="cl-text" id="cl-text"></div>
+    <div class="cl-note" id="cl-note"></div>
+    <button class="ov-btn" onclick="closeClue()">GOT IT — USE THIS CLUE ▶</button>
+  </div>
+</div>
+
+<!-- QUESTION -->
+<div class="ov" id="ov-q">
+  <div class="ov-bg"></div>
+  <div class="q-box">
+    <div class="q-speaker-row">
+      <canvas class="q-mini-sprite" id="q-mini-sprite" width="52" height="104"></canvas>
+      <div class="q-meta">
+        <span class="q-tag" id="q-tag"></span>
+        <span class="q-diff" id="q-diff"></span>
+        <span class="q-pts" id="q-pts-label"></span>
+        <span class="q-countdown" id="q-countdown"></span>
+      </div>
+    </div>
+    <div class="q-ctx"  id="q-ctx"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="opts"   id="q-opts"></div>
+    <div class="q-fb"   id="q-fb"></div>
+    <div class="q-exp"  id="q-exp"></div>
+    <div class="q-btns">
+      <button class="q-cont"  id="q-cont"  onclick="solveObject()">✓ LOCK BROKEN — CONTINUE</button>
+      <button class="q-close" id="q-close" onclick="closeQ()">✕ CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIFE LOST -->
+<div class="ov" id="ov-life">
+  <div class="ov-bg"></div>
+  <div class="life-box">
+    <div class="life-icon">💔</div>
+    <div class="life-title">LIFE LOST!</div>
+    <div class="life-msg"    id="life-msg"></div>
+    <div class="life-remain" id="life-remain"></div>
+    <button class="ov-btn" style="background:var(--r);box-shadow:4px 4px 0 #600000;" onclick="closeLifeLost()">KEEP GOING ▶</button>
+  </div>
+</div>
+
+<!-- GAME OVER -->
+<div class="ov" id="ov-go">
+  <div class="ov-bg"></div>
+  <div class="go-box">
+    <div class="go-title" id="go-title">GAME OVER</div>
+    <div class="go-msg"   id="go-msg"></div>
+    <div class="go-stat"  id="go-stat"></div>
+    <button class="ov-btn" style="margin-right:10px;" onclick="retryGame()">▶ TRY AGAIN</button>
+    <button class="ov-btn ghost" style="color:var(--y);border-color:var(--y);" onclick="goHome()">◀ HOME</button>
+  </div>
+</div>
+
+<!-- WIN -->
+<div class="ov" id="ov-win">
+  <div class="ov-bg"></div>
+  <div class="win-box">
+    <div class="win-title">🎉 YOU ESCAPED!</div>
+    <div class="win-grade" id="win-grade"></div>
+    <div class="win-body"  id="win-body"></div>
+    <div class="pl" style="text-align:left;margin-bottom:5px;">CLUES COLLECTED</div>
+    <div class="win-clues" id="win-clues"></div>
+    <button class="ov-btn" style="margin-right:10px;" onclick="retryGame()">▶ PLAY AGAIN</button>
+    <button class="ov-btn ghost" style="color:var(--c);border-color:var(--c);" onclick="goHome()">◀ HOME</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCRIPTS — order matters
+══════════════════════════════════════════════ -->
+<script src="data/tracks.js"></script>
+<script src="sprites/sprites.js"></script>
+<script src="js/bg-painters.js"></script>
+<script src="js/game.js"></script>
+</body>
 </html>
