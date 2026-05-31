@@ -9,6 +9,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Tower from './pages/Tower';
 import Quiz from './pages/Quiz';
+import Gemini from './pages/Gemini';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -35,6 +36,7 @@ const AuthenticatedApp = () => {
       <Route path="/" element={<Home />} />
       <Route path="/quiz" element={<Quiz />} />
       <Route path="/tower" element={<Tower />} />
+      <Route path="/gemini" element={<Gemini />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

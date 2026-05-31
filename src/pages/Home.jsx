@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 const BG_IMAGE = 'https://media.base44.com/images/public/6a1b4616a7ebee39e4b55835/a6f071a86_generated_image.png';
 const QUIZ_IMAGE = 'https://media.base44.com/images/public/6a1b4616a7ebee39e4b55835/48c4c046a_generated_image.png';
 const TOWER_IMAGE = 'https://media.base44.com/images/public/6a1b4616a7ebee39e4b55835/bb4e321b8_generated_image.png';
+const GEMINI_IMAGE = 'https://media.base44.com/images/public/6a1b4616a7ebee39e4b55835/a6f071a86_generated_image.png';
 
 function QuestCard({ to, image, questLabel, title, subtitle, playLabel }) {
   return (
@@ -59,23 +60,37 @@ export default function Home() {
 
         {/* Two quest cards side by side */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}
-          className="w-full flex gap-4">
-          <QuestCard
-            to="/quiz"
-            image={QUIZ_IMAGE}
-            questLabel="QUEST I"
-            title="MOCK INTERVIEW"
-            subtitle="9 questions. Prove your CS knowledge."
-            playLabel="START"
-          />
-          <QuestCard
-            to="/tower"
-            image={TOWER_IMAGE}
-            questLabel="QUEST II"
-            title="DUNGEON SEEKER"
-            subtitle="3 floors. Click items. Defeat the boss."
-            playLabel="PLAY"
-          />
+          className="w-full flex flex-wrap gap-4 justify-center">
+          <div className="flex-1 min-w-60 max-w-xs">
+            <QuestCard
+              to="/quiz"
+              image={QUIZ_IMAGE}
+              questLabel="QUEST I"
+              title="MOCK INTERVIEW"
+              subtitle="9 questions. Prove your CS knowledge."
+              playLabel="START"
+            />
+          </div>
+          <div className="flex-1 min-w-60 max-w-xs">
+            <QuestCard
+              to="/tower"
+              image={TOWER_IMAGE}
+              questLabel="QUEST II"
+              title="DUNGEON SEEKER"
+              subtitle="3 floors. Click items. Defeat the boss."
+              playLabel="PLAY"
+            />
+          </div>
+          <div className="flex-1 min-w-60 max-w-xs">
+            <QuestCard
+              to="/gemini"
+              image={GEMINI_IMAGE}
+              questLabel="QUEST III"
+              title="ARIA ORACLE"
+              subtitle="Ask the ancient AI oracle for wisdom."
+              playLabel="CONSULT"
+            />
+          </div>
         </motion.div>
 
         {/* Footer */}
