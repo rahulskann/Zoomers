@@ -1,14 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="/manifest.json" />
-    <title>Base44 APP</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumes, Please!</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
+    <main class="max-w-xl w-full bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-2xl space-y-6">
+        
+        <header class="text-center">
+            <h1 class="text-3xl font-extrabold text-emerald-400 tracking-tight">RESUMES, PLEASE!</h1>
+            <p class="text-sm text-slate-400 mt-1">Submit your credentials. Prepare to face the interview panel.</p>
+        </header>
+
+        <hr class="border-slate-700">
+
+        <form id="onboardingForm" class="space-y-5">
+            
+            <div>
+                <label class="block text-sm font-semibold mb-2 text-emerald-300">1. Upload Your Resume (PDF or Image)</label>
+                <input type="file" id="resumeFile" required accept=".pdf,.png,.jpg,.jpeg" 
+                       class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-emerald-500 file:text-slate-900 hover:file:bg-emerald-400 cursor-pointer">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2 text-emerald-300">2. Select Your Target Role</label>
+                <div class="grid grid-cols-1 gap-3">
+                    <label class="flex items-center p-3 bg-slate-700 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-650 transition">
+                        <input type="radio" name="jobOption" value="job1" checked class="text-emerald-500 focus:ring-emerald-500 mr-3">
+                        <div>
+                            <span class="block font-bold">Option 1: Prompt Engineer</span>
+                            <span class="text-xs text-slate-400">Requires 5+ years of hallucination mitigation experience.</span>
+                        </div>
+                    </label>
+                    <label class="flex items-center p-3 bg-slate-700 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-650 transition">
+                        <input type="radio" name="jobOption" value="job2" class="text-emerald-500 focus:ring-emerald-500 mr-3">
+                        <div>
+                            <span class="block font-bold">Option 2: 10x Fullstack Wizard</span>
+                            <span class="text-xs text-slate-400">Must be capable of center-aligning a div under extreme duress.</span>
+                        </div>
+                    </label>
+                    <label class="flex items-center p-3 bg-slate-700 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-650 transition">
+                        <input type="radio" name="jobOption" value="job3" id="customJobRadio" class="text-emerald-500 focus:ring-emerald-500 mr-3">
+                        <div>
+                            <span class="block font-bold">Option 3: Custom Job Posting</span>
+                            <span class="text-xs text-slate-400">Upload a screenshot of any job posting you want to try out.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div id="screenshotContainer" class="hidden">
+                <label class="block text-sm font-semibold mb-2 text-emerald-300">Upload Job Screenshot</label>
+                <input type="file" id="jobScreenshot" accept=".png,.jpg,.jpeg" 
+                       class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-emerald-500 file:text-slate-900 hover:file:bg-emerald-400 cursor-pointer">
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold py-3 px-4 rounded-lg shadow-lg transform active:scale-98 transition text-center">
+                START INTERVIEW LOOP
+            </button>
+        </form>
+    </main>
+
+    <script>
+        // Simple UI logic to show/hide the screenshot input conditionally
+        const radios = document.querySelectorAll('name="jobOption"');
+        const screenshotContainer = document.getElementById('screenshotContainer');
+        
+        document.getElementById('onboardingForm').addEventListener('change', (e) => {
+            if (document.getElementById('customJobRadio').checked) {
+                screenshotContainer.classList.remove('hidden');
+            } else {
+                screenshotContainer.classList.add('hidden');
+            }
+        });
+
+        // Form submission intercept
+        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alert("Form submitted! Ready to send data to Base44.");
+            // We will place our Base44 webhook fetch request right here next.
+        });
+    </script>
+</body>
 </html>
