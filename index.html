@@ -3,84 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resumes, Please!</title>
+    <title>Resumes, Please! — Interview Loop</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
-    <main class="max-w-xl w-full bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-2xl space-y-6">
-        
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4 font-mono">
+
+    <main id="setupScreen" class="max-w-xl w-full bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-2xl space-y-6">
         <header class="text-center">
             <h1 class="text-3xl font-extrabold text-emerald-400 tracking-tight">RESUMES, PLEASE!</h1>
-            <p class="text-sm text-slate-400 mt-1">Submit your credentials. Prepare to face the interview panel.</p>
+            <p class="text-xs text-slate-400 mt-1">Version 1.0 // Submit credentials to activate panel.</p>
         </header>
 
         <hr class="border-slate-700">
 
         <form id="onboardingForm" class="space-y-5">
-            
             <div>
-                <label class="block text-sm font-semibold mb-2 text-emerald-300">1. Upload Your Resume (PDF or Image)</label>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-emerald-300">1. Upload Credentials (PDF or Image)</label>
                 <input type="file" id="resumeFile" required accept=".pdf,.png,.jpg,.jpeg" 
-                       class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-emerald-500 file:text-slate-900 hover:file:bg-emerald-400 cursor-pointer">
+                       class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-bold file:uppercase file:bg-emerald-500 file:text-slate-900 hover:file:bg-emerald-400 cursor-pointer">
             </div>
 
             <div>
-                <label class="block text-sm font-semibold mb-2 text-emerald-300">2. Select Your Target Role</label>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-emerald-300">2. Select Targeted Corporate Slot</label>
                 <div class="grid grid-cols-1 gap-3">
                     <label class="flex items-center p-3 bg-slate-700 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-650 transition">
-                        <input type="radio" name="jobOption" value="job1" checked class="text-emerald-500 focus:ring-emerald-500 mr-3">
+                        <input type="radio" name="jobOption" value="Prompt Engineer" checked class="text-emerald-500 focus:ring-emerald-500 mr-3">
                         <div>
-                            <span class="block font-bold">Option 1: Prompt Engineer</span>
-                            <span class="text-xs text-slate-400">Requires 5+ years of hallucination mitigation experience.</span>
+                            <span class="block font-bold text-sm">Option 1: Prompt Engineer</span>
+                            <span class="text-xs text-slate-400">Requires 5+ years of AI hallucination mitigation experience.</span>
                         </div>
                     </label>
                     <label class="flex items-center p-3 bg-slate-700 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-650 transition">
-                        <input type="radio" name="jobOption" value="job2" class="text-emerald-500 focus:ring-emerald-500 mr-3">
+                        <input type="radio" name="jobOption" value="10x Fullstack Wizard" class="text-emerald-500 focus:ring-emerald-500 mr-3">
                         <div>
-                            <span class="block font-bold">Option 2: 10x Fullstack Wizard</span>
-                            <span class="text-xs text-slate-400">Must be capable of center-aligning a div under extreme duress.</span>
+                            <span class="block font-bold text-sm">Option 2: 10x Fullstack Wizard</span>
+                            <span class="text-xs text-slate-400">Must be capable of center-aligning complex divs under extreme duress.</span>
                         </div>
                     </label>
                     <label class="flex items-center p-3 bg-slate-700 rounded-lg border border-slate-600 cursor-pointer hover:bg-slate-650 transition">
-                        <input type="radio" name="jobOption" value="job3" id="customJobRadio" class="text-emerald-500 focus:ring-emerald-500 mr-3">
+                        <input type="radio" name="jobOption" value="custom" id="customJobRadio" class="text-emerald-500 focus:ring-emerald-500 mr-3">
                         <div>
-                            <span class="block font-bold">Option 3: Custom Job Posting</span>
-                            <span class="text-xs text-slate-400">Upload a screenshot of any job posting you want to try out.</span>
+                            <span class="block font-bold text-sm">Option 3: Target custom specification</span>
+                            <span class="text-xs text-slate-400">Upload a screenshot matching an open external job posting.</span>
                         </div>
                     </label>
                 </div>
             </div>
 
             <div id="screenshotContainer" class="hidden">
-                <label class="block text-sm font-semibold mb-2 text-emerald-300">Upload Job Screenshot</label>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-emerald-300">Upload Specification Screenshot</label>
                 <input type="file" id="jobScreenshot" accept=".png,.jpg,.jpeg" 
-                       class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-emerald-500 file:text-slate-900 hover:file:bg-emerald-400 cursor-pointer">
+                       class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-bold file:uppercase file:bg-emerald-500 file:text-slate-900 hover:file:bg-emerald-400 cursor-pointer">
             </div>
 
-            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold py-3 px-4 rounded-lg shadow-lg transform active:scale-98 transition text-center">
-                START INTERVIEW LOOP
+            <button type="submit" id="startBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold py-3 px-4 rounded-lg shadow-lg transform active:scale-98 transition uppercase tracking-wider text-sm">
+                Initiate Interview Loop
             </button>
         </form>
     </main>
 
+    <main id="gameScreen" class="hidden max-w-2xl w-full bg-slate-800 border-2 border-red-500 rounded-xl p-6 shadow-2xl space-y-6">
+        <header class="flex justify-between items-center border-b border-slate-700 pb-3">
+            <div>
+                <h2 class="text-xl font-bold text-red-400 tracking-tight">🔴 INTERVIEW IN PROGRESS</h2>
+                <p class="text-xs text-slate-400">Status: Under Active Investigation</p>
+            </div>
+            <div class="text-right">
+                <span class="text-xs text-slate-400 block uppercase font-bold">Discrepancy Strikes</span>
+                <span id="strikeTracker" class="text-xl font-extrabold text-red-500 tracking-widest">◯ ◯ ◯</span>
+            </div>
+        </header>
+
+        <div class="bg-black rounded-lg p-4 border border-slate-700 min-h-[150px] flex items-center justify-center text-center">
+            <p id="questionBox" class="text-emerald-400 text-lg font-bold leading-relaxed">
+                Loading interviewer profile module...
+            </p>
+        </div>
+
+        <audio id="voicePlayer" class="hidden" controls autoplay></audio>
+
+        <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Formulate Response:</label>
+            <textarea id="playerResponse" rows="3" placeholder="Type your response here... Lie smoothly or stick to reality..." 
+                      class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 font-mono text-sm resize-none"></textarea>
+            
+            <button id="submitResponseBtn" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-lg shadow-md uppercase tracking-wider text-sm transition">
+                Transmit Response To Evaluator
+            </button>
+        </div>
+    </main>
+
     <script>
-        // Simple UI logic to show/hide the screenshot input conditionally
-        const radios = document.querySelectorAll('name="jobOption"');
+        const onboardingForm = document.getElementById('onboardingForm');
+        const customJobRadio = document.getElementById('customJobRadio');
         const screenshotContainer = document.getElementById('screenshotContainer');
         
-        document.getElementById('onboardingForm').addEventListener('change', (e) => {
-            if (document.getElementById('customJobRadio').checked) {
+        const setupScreen = document.getElementById('setupScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const questionBox = document.getElementById('questionBox');
+        const playerResponse = document.getElementById('playerResponse');
+        const submitResponseBtn = document.getElementById('submitResponseBtn');
+        const strikeTracker = document.getElementById('strikeTracker');
+        const voicePlayer = document.getElementById('voicePlayer');
+
+        let strikeCount = 0;
+
+        // Toggle Option 3 custom screenshot field visibility
+        onboardingForm.addEventListener('change', () => {
+            if (customJobRadio.checked) {
                 screenshotContainer.classList.remove('hidden');
             } else {
                 screenshotContainer.classList.add('hidden');
             }
         });
 
-        // Form submission intercept
-        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+        // Trigger Phase 1: Submit Form data to Vercel Serverless Function
+        onboardingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            alert("Form submitted! Ready to send data to Base44.");
-            // We will place our Base44 webhook fetch request right here next.
+            
+            document.getElementById('startBtn').innerText = "PROCESSING PROFILE...";
+            document.getElementById('startBtn').disabled = true;
+
+            // Mockup initial static test payload variables for hackathon MVP structure
+            let jobSelection = document.querySelector('input[name="jobOption"]:checked').value;
+            
+            const payload = {
+                resumeText: "John Doe. Experience: 1 year building websites. Claims to be a 10x developer expert in Kubernetes.", 
+                jobChoice: jobSelection,
+                customJobText: "Requires 10 years of highly scalable framework management systems."
+            };
+
+            try {
+                const response = await fetch('/api/interview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("Backend connection failed.");
+                
+                const data = await response.json();
+
+                // Transition UI Views
+                setupScreen.classList.add('hidden');
+                gameScreen.classList.remove('hidden');
+
+                // Render first question received from Gemini
+                questionBox.innerText = data.question;
+
+                // Future implementation step: If your backend returns an audio base64 or stream URL from ElevenLabs, map it here:
+                // voicePlayer.src = data.audioUrl;
+
+            } catch (err) {
+                console.error(err);
+                alert("Error calling serverless handler. Verify environment deployment settings.");
+                document.getElementById('startBtn').innerText = "Initiate Interview Loop";
+                document.getElementById('startBtn').disabled = false;
+            }
+        });
+
+        // Turn submission loop action
+        submitResponseBtn.addEventListener('click', () => {
+            const text = playerResponse.value.trim();
+            if(!text) return alert("You cannot remain silent. Answer the panel.");
+
+            // Reset box field placeholder input 
+            playerResponse.value = "";
+            questionBox.innerText = "Evaluating response integrity... standing by...";
+
+            // In your production setup, you will fire a second fetch to evaluate the choice loop:
+            setTimeout(() => {
+                // Mocking an incorrect answer encounter loop tracking
+                strikeCount++;
+                if(strikeCount === 1) strikeTracker.innerText = "✖ ◯ ◯";
+                if(strikeCount === 2) strikeTracker.innerText = "✖ ✖ ◯";
+                if(strikeCount === 3) {
+                    strikeTracker.innerText = "✖ ✖ ✖";
+                    questionBox.innerHTML = "<span class='text-red-500 font-extrabold'>REJECTED.</span><br>We will keep your resume on file.";
+                    playerResponse.disabled = true;
+                    submitResponseBtn.disabled = true;
+                    return;
+                }
+                questionBox.innerText = "Interesting statement. Next Question: Can you explain the discrepancy regarding your graduation timeline?";
+            }, 1200);
         });
     </script>
 </body>
